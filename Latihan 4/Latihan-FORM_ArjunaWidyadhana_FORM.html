@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Pendaftaran HIMATIK</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+        table {
+            margin: auto;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        td {
+            padding: 8px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 6px;
+            border-radius: 5px;
+            border: none;
+        }
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #38bdf8;
+            color: black;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0ea5e9;
+        }
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>FORM PENDAFTARAN HIMATIK</h1>
+
+<form>
+<table>
+    <tr>
+        <td>Nama Lengkap</td>
+        <td><input type="text" name="nama" placeholder="Masukkan nama" required></td>
+    </tr>
+
+    <tr>
+        <td>NIM</td>
+        <td><input type="number" name="nim"></td>
+    </tr>
+
+    <tr>
+        <td>Email</td>
+        <td><input type="email" name="email"></td>
+    </tr>
+
+    <tr>
+        <td>Password</td>
+        <td><input type="password" name="password"></td>
+    </tr>
+
+    <tr>
+        <td>Jenis Kelamin</td>
+        <td>
+            <input type="radio" name="jk" value="L"> Laki-laki
+            <input type="radio" name="jk" value="P"> Perempuan
+        </td>
+    </tr>
+
+    <tr>
+        <td>Hobi</td>
+        <td>
+            <input type="checkbox" name="hobi" value="coding"> Coding
+            <input type="checkbox" name="hobi" value="gaming"> Gaming
+            <input type="checkbox" name="hobi" value="design"> Design
+        </td>
+    </tr>
+
+    <tr>
+        <td>Program Studi</td>
+        <td>
+            <select name="prodi">
+                <option value="">-- Pilih Prodi --</option>
+                <option>Teknik Informatika</option>
+                <option>Sistem Informasi</option>
+                <option>Teknik Komputer</option>
+            </select>
+        </td>
+    </tr>
+
+    <tr>
+        <td>Tanggal Lahir</td>
+        <td><input type="date" name="ttl"></td>
+    </tr>
+
+    <tr>
+        <td>Upload Foto</td>
+        <td><input type="file" name="foto"></td>
+    </tr>
+
+    <tr>
+        <td>Alasan Join</td>
+        <td>
+            <textarea rows="4" placeholder="Kenapa mau masuk HIMATIK?"></textarea>
+        </td>
+    </tr>
+
+    <tr>
+        <td>Range Skill Coding</td>
+        <td>
+            <input type="range" min="0" max="100">
+        </td>
+    </tr>
+
+    <tr>
+        <td>Warna Favorit</td>
+        <td><input type="color"></td>
+    </tr>
+
+    <tr>
+        <td>Website Pribadi</td>
+        <td><input type="url" placeholder="https://..."></td>
+    </tr>
+
+    <tr>
+        <td class="center" colspan="2">
+            <button type="submit">Daftar</button>
+            <button type="reset">Reset</button>
+        </td>
+    </tr>
+</table>
+</form>
+
+<br><br>
+
+<!-- CANVAS -->
+<h1>Canvas (Tanda Tangan Digital)</h1>
+<canvas id="myCanvas" width="400" height="150" style="border:1px solid white; display:block; margin:auto;"></canvas>
+
+<script>
+let canvas = document.getElementById("myCanvas");
+let ctx = canvas.getContext("2d");
+
+canvas.addEventListener("mousemove", function(e){
+    if(e.buttons == 1){
+        ctx.fillRect(e.offsetX, e.offsetY, 3, 3);
+    }
+});
+</script>
+
+<br><br>
+
+<!-- SVG -->
+<h1>Logo HIMATIK (SVG)</h1>
+<div style="text-align:center;">
+<svg width="200" height="200">
+    <circle cx="100" cy="100" r="80" fill="#38bdf8"/>
+    <img src="LogoHimatik.jpeg">
+</svg>
+</div>
+
+</body>
+</html>
